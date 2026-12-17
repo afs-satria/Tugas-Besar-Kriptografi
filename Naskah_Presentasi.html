@@ -23,7 +23,11 @@
   .slide-card h3 { margin:0; font-family:"Arial Black",Arial,sans-serif; font-size:19px; }
   .cue { background:var(--paper); border-left:6px solid var(--yellow); padding:6px 10px; font-size:14px; margin:8px 0 12px; }
   .narasi { margin:0; font-size:17px; }
-  @media print { .top{box-shadow:none} .slide-card{box-shadow:none; break-inside:avoid} .speaker{break-before:page} a.back{display:none} }
+  .jump { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:12px; }
+  .jump span { font-weight:800; font-size:13px; margin-right:3px; }
+  .jump a { text-decoration:none; color:var(--ink); font-weight:800; font-size:13px; background:#fff; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); padding:4px 10px; }
+  .jump a:hover { background:var(--lime); }
+  @media print { .top{box-shadow:none} .slide-card{box-shadow:none; break-inside:avoid} .speaker{break-before:page} a.back,.jump{display:none} }
 </style>
 </head>
 <body>
@@ -32,10 +36,11 @@
     <h1>Naskah Presentasi — Vigenère-36</h1>
     <p>Tugas Besar Mata Kuliah Kriptografi · Institut Teknologi Sumatera · 2026</p>
     <p>Bacalah teks <em>Narasi</em> secara langsung. Bagian <em>Isyarat</em> hanya panduan gerakan.</p>
+<div class="jump"><span>Langsung ke:</span><a href="#raja">Raja</a><a href="#arief">Arief Fandi</a><a href="#rifqi">Rifqi Maalik</a><a href="#riyan">Muhammad Riyan</a><a href="#pindo">Pindo Kresno</a></div>
     <a class="back" href="./index.html">← Kembali ke Slide</a>
   </div>
   
-    <section class="speaker">
+    <section class="speaker" id="raja">
       <h2>Raja Daffa Aprizza M. W. <span class="role">Moderator</span></h2>
       <p class="part">Slide: 1, 2, 15, 16</p>
       
@@ -60,7 +65,7 @@
           <p class="narasi">Sebagai penutup, kami punya empat saran pengembangan. Pertama, tambah karakter seperti huruf kecil, simbol, dan tanda baca agar mendekati seluruh isi keyboard. Kedua, perkuat skema kunci dengan kunci yang lebih panjang, kunci yang berubah tiap perulangan, atau pembangkit kunci acak. Ketiga, kembangkan menjadi aplikasi berbasis GUI agar lebih mudah digunakan. Keempat, lakukan analisis keamanan lanjutan seperti uji frekuensi dan uji entropi. Kami sadar Vigenère-36 tetap cipher klasik sehingga bukan pengganti enkripsi modern, tetapi modifikasi ini menunjukkan bagaimana celah sederhana bisa ditutup. Terima kasih atas perhatian Bapak/Ibu dan teman-teman. Kami membuka sesi tanya jawab—jika ada pertanyaan, silakan disampaikan.</p>
         </article>
     </section>
-    <section class="speaker">
+    <section class="speaker" id="arief">
       <h2>Arief Fandi Satria <span class="role">Pembicara</span></h2>
       <p class="part">Slide: 3, 4, 5</p>
       
@@ -80,7 +85,7 @@
           <p class="narasi">Kriptografi berasal dari kata Yunani kryptos yang berarti rahasia dan graphein yang berarti menulis. Jadi sederhananya, kriptografi adalah ilmu menjaga kerahasiaan pesan. Prosesnya ada dua: enkripsi mengubah plainteks menjadi cipherteks, dan dekripsi mengembalikannya. Karena kunci enkripsi dan dekripsi sama, Vigenère termasuk kriptografi simetris. Vigenère Cipher sendiri adalah cipher abjad-majemuk. Artinya, huruf yang sama pada plainteks bisa menghasilkan cipherteks yang berbeda, tergantung posisi kuncinya. Ini membuatnya lebih kuat daripada Caesar Cipher. Rumusnya C = (P + K) mod 26. Sebagai contoh, “THISPLAINTEXT” dengan kunci “SONY” menghasilkan “LVVQHZNGFHRVL”. Meski lebih kuat, Vigenère klasik tetap bisa dipecahkan dengan metode Kasiski dan analisis frekuensi. Nah, rumus ini hanya berlaku untuk 26 huruf—lalu di mana celahnya? Saya persilakan Rifqi untuk menjelaskan.</p>
         </article>
     </section>
-    <section class="speaker">
+    <section class="speaker" id="rifqi">
       <h2>Rifqi Maalik Putra Afrian <span class="role">Pembicara</span></h2>
       <p class="part">Slide: 6, 7, 8</p>
       
@@ -100,7 +105,7 @@
           <p class="narasi">Tepat sekali—di sinilah perubahan rumusnya. Versi klasik memakai modulus 26: C = (P + K) mod 26 untuk enkripsi, dan P = (C − K) mod 26 untuk dekripsi. Pada Vigenère-36, karena alfabetnya 36 simbol, semua perhitungan dilakukan dalam rentang 0 sampai 35, sehingga modulusnya menjadi 36: C = (P + K) mod 36 dan P = (C − K) mod 36. Di sini P adalah nilai plainteks, K nilai kunci, dan C nilai cipherteks. Contoh hitungnya: 13 ditambah 8 sama dengan 21, maka huruf ke-21 adalah V. Untuk dekripsi, 8 dikurangi 19 hasilnya negatif, tetapi dengan modulo 36 hasilnya 25, yaitu Z. Jadi nilai negatif pun tetap aman dan selalu berada di rentang 0–35. Rumus ini yang kami tuangkan ke dalam algoritma. Saya persilakan Riyan untuk melanjutkan.</p>
         </article>
     </section>
-    <section class="speaker">
+    <section class="speaker" id="riyan">
       <h2>Muhammad Riyan Daris <span class="role">Pembicara</span></h2>
       <p class="part">Slide: 9, 10, 11</p>
       
@@ -120,7 +125,7 @@
           <p class="narasi">Ada dua potongan kode yang paling menentukan. Pertama, definisi alfabet. ALPHABET berisi 36 karakter: A sampai Z lalu 0 sampai 9. MOD dihitung otomatis dari panjang alfabet, hasilnya 36. Lalu INDEX, sebuah kamus yang memetakan setiap simbol ke nilainya. Misalnya INDEX[&#x27;K&#x27;] bernilai 10 dan INDEX[&#x27;2&#x27;] bernilai 28. Kedua, inti proses di dalam loop. Untuk setiap karakter, p diambil dari nilai karakter, k diambil dari nilai kunci pada posisi j, dan kunci diulang memakai j modulo panjang kunci. Baris (p + k) mod MOD dipakai untuk enkripsi, sedangkan (p - k) mod MOD untuk dekripsi. Setelah itu hasil.append(ALPHABET[c]) mengubah nilai kembali menjadi simbol, dan j += 1 memajukan posisi kunci—hanya untuk simbol valid. Dua baris rumus ini adalah jantung seluruh program. Mari kita lihat hasilnya saat program dijalankan. Saya persilakan Pindo.</p>
         </article>
     </section>
-    <section class="speaker">
+    <section class="speaker" id="pindo">
       <h2>Pindo Kresno <span class="role">Pembicara</span></h2>
       <p class="part">Slide: 12, 13, 14</p>
       
