@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigenère-36 — Tugas Besar Kriptografi</title>
+<style>
+  :root { --paper:#FDF6E3; --ink:#111; --yellow:#FFD93D; --pink:#FF6B9D; --cyan:#4DEEEA; --lime:#B8FF5C; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: var(--yellow); border-bottom: 3px solid var(--ink); }
+  .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .brand strong { font-family: "Arial Black", Arial, sans-serif; font-size: 20px; letter-spacing: .3px; }
+  .brand span { font-weight: 700; font-size: 13px; color: #333; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink); font-weight: 800; font-size: 13px; background: #fff; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 6px 11px; }
+  nav a:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+  nav a.pdf { background: var(--cyan); }
+  nav a.script { background: var(--lime); }
+  .hint { font-size: 12.5px; font-weight: 600; padding: 7px 16px; background: #fff; border-bottom: 2px solid var(--ink); }
+  .hint a { color: var(--ink); font-weight: 800; }
+  main { flex: 1; min-height: 0; position: relative; background: #fff; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  @media (max-width: 640px) { .bar { padding: 9px 12px; } .brand strong { font-size: 17px; } main { min-height: 78vh; } }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <strong>VIGENÈRE-36</strong>
+      <span>Tugas Besar Kriptografi · ITERA 2026</span>
+    </div>
+    <nav>
+      <a class="pdf" href="Presentasi_Vigenere-36.pdf" target="_blank" rel="noopener">Lihat PDF</a>
+      <a href="Presentasi_Vigenere-36.pptx" download>Unduh PPTX</a>
+      <a class="script" href="Naskah_Presentasi.html">Naskah Presentasi</a>
+    </nav>
+  </header>
+  <div class="hint">
+    Slide dimuat di bawah ini. Jika belum muncul, <a href="https://view.officeapps.live.com/op/view.aspx?src=https://afs-satria.github.io/Tugas-Besar-Kriptografi/Presentasi_Vigenere-36.pptx" target="_blank" rel="noopener">buka di Office Online</a>
+    atau <a href="Presentasi_Vigenere-36.pdf" target="_blank" rel="noopener">lihat versi PDF</a>.
+  </div>
+  <main>
+    <iframe title="Presentasi Vigenère-36"
+      src="https://view.officeapps.live.com/op/embed.aspx?src=https://afs-satria.github.io/Tugas-Besar-Kriptografi/Presentasi_Vigenere-36.pptx"
+      allowfullscreen></iframe>
+  </main>
+</body>
+</html>
