@@ -11,6 +11,7 @@ Institut Teknologi Sumatera · Program Studi Teknik Informatika · 2026
 | Keperluan | Tautan |
 |---|---|
 | **Langsung tampil di browser** | **https://afs-satria.github.io/Tugas-Besar-Kriptografi/** |
+| **Slide + naskah berdampingan per slide** | **https://afs-satria.github.io/Tugas-Besar-Kriptografi/Slide_Naskah.html** |
 | Lihat PDF di GitHub | [Presentasi_Vigenere-36.pdf](Presentasi_Vigenere-36.pdf) |
 | Unduh PPTX | [Presentasi_Vigenere-36.pptx](Presentasi_Vigenere-36.pptx) |
 | Naskah presentasi (HTML) | [Naskah_Presentasi.html](Naskah_Presentasi.html) |
@@ -54,6 +55,7 @@ Program Python berhasil mengimplementasikan enkripsi–dekripsi tersebut. Enam k
 | `Naskah_Presentasi.md` / `.html` | Naskah narasi lengkap, dikelompokkan per pembicara dan per slide |
 | `naskah/*.md` | Naskah terpisah per anggota (satu file untuk masing-masing pembicara) |
 | `index.html` | Halaman GitHub Pages untuk menampilkan slide |
+| `Slide_Naskah.html` + `slides/` | Halaman gabungan: gambar tiap slide + naskahnya berdampingan, bisa dinavigasi dengan tombol/keyboard |
 | `vigenere36.py` | Kode sumber program Vigenère-36 |
 | `Laporan_Tugas_Besar.pdf` | Laporan Tugas Besar lengkap |
 

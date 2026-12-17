@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide + Naskah — Vigenère-36</title>
+<style>
+  :root { --paper:#FDF6E3; --ink:#111; --yellow:#FFD93D; --pink:#FF6B9D; --cyan:#4DEEEA; --lime:#B8FF5C; --white:#fff; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { background:var(--paper); color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; line-height:1.55; padding-bottom:70px; }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 18px; background:var(--yellow); border-bottom:3px solid var(--ink); position:sticky; top:0; z-index:20; }
+  .brand { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .brand strong { font-family:"Arial Black",Arial,sans-serif; font-size:20px; }
+  .brand span { font-weight:700; font-size:13px; color:#333; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; }
+  nav a { text-decoration:none; color:var(--ink); font-weight:800; font-size:13px; background:#fff; border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink); padding:6px 11px; }
+  nav a:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink); }
+  nav a.pdf { background:var(--cyan); }
+  nav a.cur { background:var(--lime); }
+  .wrap { max-width:1240px; margin:0 auto; padding:20px 18px 30px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:26px; align-items:start; }
+  .left { position:sticky; top:74px; }
+  .stage { background:#fff; border:3px solid var(--ink); box-shadow:9px 9px 0 var(--ink); overflow:hidden; }
+  .stage img { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#fff; }
+  .controls { display:flex; align-items:center; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .btn { cursor:pointer; font-family:inherit; font-weight:800; font-size:14px; color:var(--ink); background:#fff; border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink); padding:8px 14px; user-select:none; }
+  .btn:hover:not(:disabled) { background:var(--yellow); }
+  .btn:active:not(:disabled) { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+  .btn:disabled { opacity:.35; cursor:not-allowed; }
+  .btn.next { background:var(--lime); }
+  .counter { font-family:"Arial Black",Arial,sans-serif; font-size:15px; background:var(--cyan); border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink); padding:7px 12px; }
+  .strip { display:flex; flex-wrap:wrap; gap:5px; margin-top:14px; }
+  .strip button { cursor:pointer; width:30px; height:30px; font-weight:800; font-size:12.5px; font-family:inherit; background:#fff; border:2px solid var(--ink); padding:0; }
+  .strip button.done { background:#EFE6C8; }
+  .strip button.on { background:var(--ink); color:var(--yellow); transform:translateY(-1px); }
+  .panel { background:#fff; border:3px solid var(--ink); box-shadow:9px 9px 0 var(--ink); padding:20px 22px 22px; }
+  .meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; }
+  .badge { font-weight:800; font-size:12.5px; background:var(--pink); border:2px solid var(--ink); padding:3px 9px; }
+  .badge.role { background:var(--yellow); }
+  .spk { font-weight:700; font-size:13.5px; color:#333; }
+  .panel h2 { font-family:"Arial Black",Arial,sans-serif; font-size:24px; line-height:1.25; margin:6px 0 12px; }
+  .cue { background:var(--paper); border-left:7px solid var(--yellow); padding:8px 12px; font-size:14px; margin:0 0 14px; }
+  .cue strong { font-weight:800; }
+  .narasi { font-size:18.5px; margin:0 0 18px; }
+  .navbtns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .keys { margin-top:14px; font-size:12.5px; color:#555; font-weight:600; }
+  .keys kbd { background:var(--paper); border:1.5px solid var(--ink); border-bottom-width:3px; padding:1px 6px; font-family:Consolas,monospace; font-size:12px; }
+  .foot { max-width:1240px; margin:6px auto 0; padding:0 18px; font-size:12.5px; color:#555; }
+  .foot a { color:var(--ink); font-weight:800; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns:1fr; gap:22px; }
+    .left { position:static; }
+    .panel h2 { font-size:21px; }
+    .narasi { font-size:17.5px; }
+  }
+  @media print {
+    .bar, .controls, .strip, .navbtns, .keys, .foot { display:none !important; }
+    body { background:#fff; padding:0; }
+    .wrap { display:block; max-width:none; padding:0; }
+    .left { position:static; }
+    .stage, .panel { box-shadow:none; border:none; }
+    .item { break-after:page; }
+    .item:last-child { break-after:auto; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <strong>VIGENÈRE-36</strong>
+      <span>Slide + Naskah Presentasi · Tugas Besar Kriptografi · ITERA 2026</span>
+    </div>
+    <nav>
+      <a class="cur" href="Slide_Naskah.html">Slide + Naskah</a>
+      <a href="./index.html">Slide saja</a>
+      <a class="pdf" href="Presentasi_Vigenere-36.pdf" target="_blank" rel="noopener">PDF</a>
+      <a href="Presentasi_Vigenere-36.pptx" download>Unduh PPTX</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="wrap">
+    <section class="left">
+      <div class="stage"><img id="slideImg" alt="Slide presentasi" src="slides/slide-01.png"></div>
+      <div class="controls">
+        <button class="btn" id="prevBtn" type="button">◀ Sebelumnya</button>
+        <span class="counter" id="counter">Slide 1 / 16</span>
+        <button class="btn next" id="nextBtn" type="button">Berikutnya ▶</button>
+      </div>
+      <div class="strip" id="strip" aria-label="Lompat ke slide"></div>
+      <div class="keys">Navigasi keyboard: <kbd>←</kbd> <kbd>→</kbd> · lompat cepat: <kbd>Home</kbd> <kbd>End</kbd></div>
+    </section>
+
+    <section class="panel" id="panel">
+      <div class="meta">
+        <span class="badge" id="roleBadge">Moderator</span>
+        <span class="spk" id="speakerName"></span>
+      </div>
+      <h2 id="title"></h2>
+      <p class="cue" id="cue"></p>
+      <p class="narasi" id="narration"></p>
+      <div class="navbtns">
+        <button class="btn" id="prev2" type="button">◀ Slide sebelumnya</button>
+        <button class="btn next" id="next2" type="button">Slide berikutnya ▶</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="foot">
+    Pembagian pembicara: <span id="speakerChips"></span> · <a href="Naskah_Presentasi.html">Semua naskah per anggota</a> · <a href="README.md">README</a>
+  </div>
+
+<script>
+const SLIDES = [{"n": 1, "title": "Vigenère-36 (Sampul)", "speaker": "Raja Daffa Aprizza M. W.", "role": "Moderator", "cue": "Berdiri di tengah, tersenyum, dan sapa audiens sebelum memulai.", "narration": "Selamat pagi, Bapak/Ibu dosen dan teman-teman. Perkenalkan, kami dari kelompok Vigenère-36. Pada presentasi kali ini, kami akan membahas Tugas Besar mata kuliah Kriptografi dengan judul “Vigenère-36: Modifikasi Vigenère Cipher dengan Perluasan Alfabet Huruf dan Angka”. Anggota kelompok kami ada lima: saya Raja Daffa sebagai moderator, lalu Arief Fandi Satria, Rifqi Maalik Putra Afrian, Muhammad Riyan Daris, dan Pindo Kresno. Secara singkat, judul ini berarti kami memodifikasi Vigenère Cipher—salah satu cipher klasik—dengan memperluas alfabetnya menjadi 36 simbol, yaitu 26 huruf dan 10 angka. Nanti kita akan melihat masalahnya, solusinya, cara kerja programnya, sampai hasil pengujiannya. Langsung saja, berikut agenda presentasi kami.", "img": "slides/slide-01.png"}, {"n": 2, "title": "Agenda", "speaker": "Raja Daffa Aprizza M. W.", "role": "Moderator", "cue": "Tunjuk kartu-kartu agenda; sebut bahwa kartu bisa diklik.", "narration": "Presentasi ini terbagi menjadi enam bagian. Pertama, pendahuluan: latar belakang, rumusan masalah, dan tujuan. Kedua, landasan teori tentang kriptografi dan Vigenère Cipher. Ketiga, solusi Vigenère-36, yaitu alfabet 36 simbol dan perubahan rumusnya. Keempat, algoritma dan implementasi kode. Kelima, hasil pengujian, mulai dari demo sampai tabel uji. Dan terakhir, kesimpulan serta saran. Slide ini juga interaktif: kartu-kartu di sini bisa diklik untuk langsung menuju bagian tertentu, dan tombol Menu di setiap slide bisa membawa kita kembali ke agenda ini. Baik, kita mulai dari pendahuluan. Saya persilakan Arief untuk memaparkan bagian pertama.", "img": "slides/slide-02.png"}, {"n": 3, "title": "Kenapa Vigenère-36?", "speaker": "Arief Fandi Satria", "role": "Pembicara", "cue": "Tunjuk kartu kuning “Angka Bocor” saat menyebut contoh NIM.", "narration": "Terima kasih, Daffa. Mari kita mulai dari masalahnya. Di era digital, pertukaran data berlangsung sangat cepat—tetapi justru karena itu, data menjadi rawan disadap. Di sinilah kriptografi berperan: kita menyamarkan pesan asli atau plainteks menjadi cipherteks. Nah, Vigenère Cipher klasik hanya bekerja pada 26 huruf, A sampai Z. Akibatnya, karakter angka 0 sampai 9 tidak ikut terenkripsi dan tetap terbaca. Coba lihat contoh di kartu kuning: plainteks “NIM 124140158” dengan kunci “ITERA”. Pada Vigenère klasik hasilnya “VBQ 124140158”—hurufnya berubah, tetapi angka NIM-nya tetap utuh dan bisa dibaca siapa saja. Bandingkan dengan Vigenère-36: hasilnya “V1Q I2CK8H1DR”, angkanya ikut tersamar. Jadi intinya, huruf aman, tetapi angka justru bocor. Dari masalah ini kami merumuskan pertanyaan penelitian.", "img": "slides/slide-03.png"}, {"n": 4, "title": "Rumusan Masalah & Tujuan", "speaker": "Arief Fandi Satria", "role": "Pembicara", "cue": "Tunjuk kolom kiri lalu kolom kanan saat memasangkan masalah dan tujuan.", "narration": "Ada tiga rumusan masalah yang kami ajukan. Pertama, bagaimana membuat Vigenère bisa mengenkripsi huruf sekaligus angka. Kedua, bagaimana merancang program Vigenère-36 dengan Python. Ketiga, apakah hasil enkripsi dapat dikembalikan dengan benar. Ketiga pertanyaan ini berpasangan langsung dengan tujuan di sebelah kanan: memperluas alfabet menjadi 36 simbol, mengimplementasikannya dalam bahasa Python, lalu menguji enkripsi–dekripsi dan menganalisis hasilnya. Perlu kami tegaskan, tugas ini tidak membuat algoritma baru dari nol. Kami tetap memakai prinsip Vigenère, hanya alfabetnya yang diperluas. Sebelum masuk ke solusi, kita perlu paham dulu teori dasarnya.", "img": "slides/slide-04.png"}, {"n": 5, "title": "Kriptografi & Vigenère Cipher", "speaker": "Arief Fandi Satria", "role": "Pembicara", "cue": "Tunjuk kotak kuning rumus saat membaca C = (P + K) mod 26.", "narration": "Kriptografi berasal dari kata Yunani kryptos yang berarti rahasia dan graphein yang berarti menulis. Jadi sederhananya, kriptografi adalah ilmu menjaga kerahasiaan pesan. Prosesnya ada dua: enkripsi mengubah plainteks menjadi cipherteks, dan dekripsi mengembalikannya. Karena kunci enkripsi dan dekripsi sama, Vigenère termasuk kriptografi simetris. Vigenère Cipher sendiri adalah cipher abjad-majemuk. Artinya, huruf yang sama pada plainteks bisa menghasilkan cipherteks yang berbeda, tergantung posisi kuncinya. Ini membuatnya lebih kuat daripada Caesar Cipher. Rumusnya C = (P + K) mod 26. Sebagai contoh, “THISPLAINTEXT” dengan kunci “SONY” menghasilkan “LVVQHZNGFHRVL”. Meski lebih kuat, Vigenère klasik tetap bisa dipecahkan dengan metode Kasiski dan analisis frekuensi. Nah, rumus ini hanya berlaku untuk 26 huruf—lalu di mana celahnya? Saya persilakan Rifqi untuk menjelaskan. ---", "img": "slides/slide-05.png"}, {"n": 6, "title": "Celah pada Vigenère Klasik", "speaker": "Rifqi Maalik Putra Afrian", "role": "Pembicara", "cue": "Sorot kotak “2026” di kanan saat menyebut angka yang tidak berubah.", "narration": "Terima kasih, Arief. Di slide ini kami tunjukkan celahnya secara konkret. Kita pakai teks “TUGAS BESAR 2026” dengan kunci “KUNCI”. Perhatikan hasil Vigenère klasik di kotak pink: “DOTC ALYFCZ”, lalu angka 2026 di kotak putih. Angka 2026 sama sekali tidak berubah—tetap terbaca. Padahal angka seperti tahun, NIM, atau nomor telepon sering menyimpan informasi penting. Jadi ada dua dampak. Pertama, informasi bocor: angka bisa dibaca tanpa perlu tahu kuncinya. Kedua, ruang kuncinya kecil: karena alfabetnya hanya 26 simbol, variasi cipherteks lebih sedikit dan lebih mudah dianalisis. Bukan berarti Vigenère itu buruk, tetapi ada celah yang bisa ditutup. Solusi yang kami usulkan adalah Vigenère-36.", "img": "slides/slide-06.png"}, {"n": 7, "title": "Vigenère-36: Alfabet Diperluas", "speaker": "Rifqi Maalik Putra Afrian", "role": "Pembicara", "cue": "Tunjuk baris kotak kuning (angka 0–9) saat menyebut simbol baru.", "narration": "Ini dia inti solusi kami: memperluas alfabet menjadi 36 simbol—26 huruf A sampai Z ditambah 10 angka 0 sampai 9. Setiap simbol sekarang punya nilai numerik. Huruf A bernilai 0 sampai Z bernilai 25, lalu angka 0 bernilai 26 sampai 9 bernilai 35. Perhatikan kotak kuning: itu adalah simbol-simbol baru yang sebelumnya tidak ikut diproses. Contoh cepat, huruf K bernilai 10, dan angka 2 bernilai 28. Karena semua simbol sudah punya nilai, angka bisa diperlakukan sama seperti huruf dalam perhitungan. Satu aturan tambahan: spasi dan tanda baca tidak dienkripsi, posisinya tetap dipertahankan, dan tidak memakai posisi kunci. Ini penting supaya proses enkripsi dan dekripsi tetap konsisten. Karena alfabetnya sekarang 36, modulus rumusnya juga harus berubah.", "img": "slides/slide-07.png"}, {"n": 8, "title": "Modulus Berubah: 26 → 36", "speaker": "Rifqi Maalik Putra Afrian", "role": "Pembicara", "cue": "Tunjuk rumus di panel cyan dan contoh hitung di kotak kuning.", "narration": "Tepat sekali—di sinilah perubahan rumusnya. Versi klasik memakai modulus 26: C = (P + K) mod 26 untuk enkripsi, dan P = (C − K) mod 26 untuk dekripsi. Pada Vigenère-36, karena alfabetnya 36 simbol, semua perhitungan dilakukan dalam rentang 0 sampai 35, sehingga modulusnya menjadi 36: C = (P + K) mod 36 dan P = (C − K) mod 36. Di sini P adalah nilai plainteks, K nilai kunci, dan C nilai cipherteks. Contoh hitungnya: 13 ditambah 8 sama dengan 21, maka huruf ke-21 adalah V. Untuk dekripsi, 8 dikurangi 19 hasilnya negatif, tetapi dengan modulo 36 hasilnya 25, yaitu Z. Jadi nilai negatif pun tetap aman dan selalu berada di rentang 0–35. Rumus ini yang kami tuangkan ke dalam algoritma. Saya persilakan Riyan untuk melanjutkan. ---", "img": "slides/slide-08.png"}, {"n": 9, "title": "Alur Algoritma Vigenère-36", "speaker": "Muhammad Riyan Daris", "role": "Pembicara", "cue": "Ikuti kartu 1–4 dari kiri ke kanan, lalu tunjuk pseudocode.", "narration": "Terima kasih, Rifqi. Alur algoritma Vigenère-36 terdiri dari empat tahap. Pertama masukan: teks, kunci, dan mode—enkripsi atau dekripsi. Kedua praproses: semua huruf dijadikan huruf besar, lalu kunci disaring agar hanya berisi simbol yang ada di alfabet 36. Ketiga proses: untuk setiap karakter, ambil nilai plainteks dan nilai kunci, lalu hitung (P + K) mod 36 untuk enkripsi atau (P − K) mod 36 untuk dekripsi. Keempat keluaran: gabungkan semua hasil menjadi satu teks. Bagian yang perlu diperhatikan ada di pseudocode: variabel j adalah posisi kunci. Nilai j hanya bertambah ketika karakter yang diproses adalah simbol valid—huruf atau angka. Jadi spasi dan tanda baca tidak memakan posisi kunci. Analoginya, kunci seperti penunjuk yang hanya bergerak saat ada huruf atau angka, dan berhenti saat bertemu spasi. Pseudocode ini kami terjemahkan menjadi program Python.", "img": "slides/slide-09.png"}, {"n": 10, "title": "Struktur Program (vigenere36.py)", "speaker": "Muhammad Riyan Daris", "role": "Pembicara", "cue": "Tunjuk panel kiri “Lapisan Logika” lalu panel kanan “Lapisan Tampilan”.", "narration": "Program kami bagi menjadi dua lapisan agar rapi dan mudah dipakai ulang. Lapisan pertama adalah lapisan logika, yaitu mesin cipher-nya. Isinya: fungsi bersihkan untuk mengubah teks menjadi huruf besar, _nilai untuk mengambil nilai simbol, vigenere36 sebagai fungsi inti, enkripsi dan dekripsi sebagai pembungkus, serta vigenere_klasik sebagai pembanding versi 26 huruf. Lapisan kedua adalah lapisan tampilan yang mengurus antarmuka: menu, aksi enkripsi, aksi dekripsi, aksi perbandingan, main, dan validasi input. Dengan pemisahan ini, mesin cipher bisa diuji atau dipakai ulang tanpa harus lewat menu. Validasi input juga penting: program menolak teks atau kunci yang kosong supaya tidak berhenti karena error. Sekarang kita lihat bagian kode yang paling penting.", "img": "slides/slide-10.png"}, {"n": 11, "title": "Bagian Penting Kode", "speaker": "Muhammad Riyan Daris", "role": "Pembicara", "cue": "Tunjuk dua baris rumus yang diberi warna berbeda (hijau dan kuning).", "narration": "Ada dua potongan kode yang paling menentukan. Pertama, definisi alfabet. ALPHABET berisi 36 karakter: A sampai Z lalu 0 sampai 9. MOD dihitung otomatis dari panjang alfabet, hasilnya 36. Lalu INDEX, sebuah kamus yang memetakan setiap simbol ke nilainya. Misalnya INDEX['K'] bernilai 10 dan INDEX['2'] bernilai 28. Kedua, inti proses di dalam loop. Untuk setiap karakter, p diambil dari nilai karakter, k diambil dari nilai kunci pada posisi j, dan kunci diulang memakai j modulo panjang kunci. Baris (p + k) mod MOD dipakai untuk enkripsi, sedangkan (p - k) mod MOD untuk dekripsi. Setelah itu hasil.append(ALPHABET[c]) mengubah nilai kembali menjadi simbol, dan j += 1 memajukan posisi kunci—hanya untuk simbol valid. Dua baris rumus ini adalah jantung seluruh program. Mari kita lihat hasilnya saat program dijalankan. Saya persilakan Pindo. ---", "img": "slides/slide-11.png"}, {"n": 12, "title": "Enkripsi & Dekripsi", "speaker": "Pindo Kresno", "role": "Pembicara", "cue": "Tunjuk panel terminal kiri (enkripsi), lalu panel kanan (dekripsi).", "narration": "Terima kasih, Riyan. Ini adalah demo saat program dijalankan. Di panel kiri, kita pilih menu 1 untuk enkripsi. Kita masukkan plainteks “KULIAH 2026” dengan kunci “31415”, dan program menghasilkan cipherteks “DLF95A TUT1”. Perhatikan dua hal: pertama, spasi antara KULIAH dan 2026 tetap di posisinya; kedua, angka 2026 ikut berubah, bukan hanya hurufnya. Di panel kanan, kita pilih menu 2 untuk dekripsi. Masukkan cipherteks yang sama dengan kunci yang sama, maka hasilnya kembali “KULIAH 2026”. Inilah yang disebut reversible: enkripsi lalu dekripsi dengan kunci benar selalu mengembalikan pesan asli. Tiga kotak di bawah merangkum: spasi tetap, angka ikut, dan hasil bisa dikembalikan. Selanjutnya kita bandingkan langsung dengan Vigenère klasik.", "img": "slides/slide-12.png"}, {"n": 13, "title": "Klasik (26) vs Vigenère-36 (36)", "speaker": "Pindo Kresno", "role": "Pembicara", "cue": "Bandingkan kotak merah (klasik) dengan kotak hijau (Vigenère-36).", "narration": "Di sini kita pakai input yang sama untuk kedua versi: teks “TUGASBESAR2026” dan kunci “KUNCI”. Vigenère klasik menghasilkan “DOTC ALYFCZ2026”. Kotak merah menunjukkan angka 2026 tidak berubah sama sekali, karena angka memang bukan bagian dari alfabet 26 huruf. Sementara Vigenère-36 menghasilkan “3ETC0LY5CZCKF8”—semua karakter, termasuk angka, ikut tersamar. Jadi kesimpulannya, dengan input yang sama, versi 36 menutup kebocoran yang ada di versi klasik. Kalau tadi hanya satu contoh, sekarang kami tunjukkan buktinya lewat pengujian.", "img": "slides/slide-13.png"}, {"n": 14, "title": "Hasil Pengujian", "speaker": "Pindo Kresno", "role": "Pembicara", "cue": "Tunjuk baris nomor 4 (1234567890) saat menekankan angka murni.", "narration": "Pengujian kami lakukan dengan enam kasus yang mewakili berbagai bentuk masukan. Ada teks huruf saja seperti VIGENERE36, angka saja seperti 1234567890, campuran seperti KULIAH 2026 dan NEGARA2026, teks panjang seperti TEKNIKINFORMATIKA, dan kalimat berspasi seperti RAHASIA NEGARA 1945. Semua baris berstatus berhasil: hasil dekripsi kembali ke plainteks awal. Perhatikan kasus nomor 4—isinya angka semua—ini membuktikan angka benar-benar diproses. Selain itu, kami juga menguji 5000 kombinasi acak, dan semuanya kembali ke bentuk semula. Sebagai catatan, kalau kuncinya salah, hasilnya berbeda dan tidak terbaca; contohnya “DLF95A TUT1” dengan kunci “99999” menghasilkan “EMGA6B UVU2”. Artinya keamanan tetap bergantung pada kerahasiaan kunci. Itu tadi hasil pengujian kami; saya kembalikan ke moderator. ---", "img": "slides/slide-14.png"}, {"n": 15, "title": "Kesimpulan", "speaker": "Raja Daffa Aprizza M. W.", "role": "Moderator", "cue": "Bacakan lima kartu berurutan; beri jeda singkat di tiap poin.", "narration": "Terima kasih, Pindo. Dari seluruh penjelasan dan pengujian, ada lima kesimpulan yang bisa kami ambil. Pertama, Vigenère bisa dimodifikasi dengan memperluas alfabet menjadi 36 simbol, sehingga huruf dan angka sama-sama terenkripsi. Kedua, perubahan utamanya ada pada modulus, dari 26 menjadi 36, dengan rumus C = (P + K) mod 36 dan P = (C − K) mod 36. Ketiga, program berhasil diimplementasikan dalam Python dan berjalan dengan benar. Keempat, hasil pengujian kuat: enam kasus uji dan 5000 pengujian acak semuanya kembali ke plainteks semula. Kelima, Vigenère-36 lebih terlindungi daripada Vigenère klasik karena angka tidak lagi bocor. Jadi, modifikasi ini sederhana secara konsep, tetapi langsung menutup celah yang nyata.", "img": "slides/slide-15.png"}, {"n": 16, "title": "Saran & Pengembangan", "speaker": "Raja Daffa Aprizza M. W.", "role": "Moderator", "cue": "Buka tangan saat mengucapkan terima kasih, lalu buka sesi tanya jawab.", "narration": "Sebagai penutup, kami punya empat saran pengembangan. Pertama, tambah karakter seperti huruf kecil, simbol, dan tanda baca agar mendekati seluruh isi keyboard. Kedua, perkuat skema kunci dengan kunci yang lebih panjang, kunci yang berubah tiap perulangan, atau pembangkit kunci acak. Ketiga, kembangkan menjadi aplikasi berbasis GUI agar lebih mudah digunakan. Keempat, lakukan analisis keamanan lanjutan seperti uji frekuensi dan uji entropi. Kami sadar Vigenère-36 tetap cipher klasik sehingga bukan pengganti enkripsi modern, tetapi modifikasi ini menunjukkan bagaimana celah sederhana bisa ditutup. Terima kasih atas perhatian Bapak/Ibu dan teman-teman. Kami membuka sesi tanya jawab—jika ada pertanyaan, silakan disampaikan. ---", "img": "slides/slide-16.png"}];
+const TOTAL = SLIDES.length;
+let cur = 1;
+
+const $ = (id) => document.getElementById(id);
+const strip = $("strip");
+for (let i = 1; i <= TOTAL; i++) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = i;
+  b.title = "Ke slide " + i;
+  b.addEventListener("click", () => go(i));
+  strip.appendChild(b);
+}
+
+const chipsEl = $("speakerChips");
+[["Raja Daffa Aprizza M. W.", "Moderator", 1], ["Arief Fandi Satria", "Pembicara", 3], ["Rifqi Maalik Putra Afrian", "Pembicara", 6], ["Muhammad Riyan Daris", "Pembicara", 9], ["Pindo Kresno", "Pembicara", 12]].forEach(([name, role, first]) => {
+  const a = document.createElement("a");
+  a.href = "#" + first;
+  a.textContent = name.split(" ").slice(0, 2).join(" ");
+  a.title = name + " (" + role + ") — mulai slide " + first;
+  a.style.cssText = "color:var(--ink);font-weight:800;margin-right:8px;white-space:nowrap";
+  a.addEventListener("click", (e) => { e.preventDefault(); go(first); });
+  chipsEl.appendChild(a);
+});
+
+function render() {
+  const s = SLIDES[cur - 1];
+  $("slideImg").src = s.img;
+  $("slideImg").alt = "Slide " + s.n + ": " + s.title;
+  $("counter").textContent = "Slide " + s.n + " / " + TOTAL;
+  $("roleBadge").textContent = s.role;
+  $("speakerName").textContent = "Pembicara: " + s.speaker;
+  $("title").textContent = s.title;
+  $("cue").innerHTML = "";
+  const strong = document.createElement("strong");
+  strong.textContent = "Isyarat: ";
+  $("cue").appendChild(strong);
+  $("cue").appendChild(document.createTextNode(s.cue + " (panduan gerakan, tidak dibacakan)"));
+  $("narration").textContent = s.narration;
+  $("prevBtn").disabled = $("prev2").disabled = (cur === 1);
+  $("nextBtn").disabled = $("next2").disabled = (cur === TOTAL);
+  [...strip.children].forEach((b, i) => {
+    b.classList.toggle("on", i + 1 === cur);
+    b.classList.toggle("done", i + 1 < cur);
+    if (i + 1 === cur) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+  });
+  document.title = "Slide " + s.n + " — " + s.title + " · Vigenère-36";
+  $("panel").scrollIntoView({ block: "nearest" });
+}
+
+function go(n, skipHash) {
+  n = Math.max(1, Math.min(TOTAL, n));
+  if (n === cur) return;
+  cur = n;
+  if (!skipHash) { try { history.replaceState(null, "", "#" + cur); } catch (e) { location.hash = cur; } }
+  render();
+}
+
+function fromHash() {
+  const m = /^#(\d+)$/.exec(location.hash);
+  const n = m ? parseInt(m[1], 10) : 1;
+  const target = Math.max(1, Math.min(TOTAL, n || 1));
+  if (target !== cur) { cur = target; render(); }
+}
+
+$("prevBtn").addEventListener("click", () => go(cur - 1));
+$("prev2").addEventListener("click", () => go(cur - 1));
+$("nextBtn").addEventListener("click", () => go(cur + 1));
+$("next2").addEventListener("click", () => go(cur + 1));
+document.addEventListener("keydown", (e) => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(cur + 1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "Home") { e.preventDefault(); go(1); }
+  else if (e.key === "End") { e.preventDefault(); go(TOTAL); }
+});
+window.addEventListener("hashchange", fromHash);
+
+// preload gambar slide berikutnya
+SLIDES.forEach((s) => { const im = new Image(); im.src = s.img; });
+
+fromHash();
+render();
+</script>
+</body>
+</html>
